@@ -288,16 +288,17 @@ export const Magic8BallView = () => {
             sx={{
                 display: "flex",
                 flexDirection: "column",
-                gap: 3,
-                minHeight: { xs: "auto", md: "78vh" },
-                py: { xs: 1, md: 2 },
+                gap: { xs: 4, md: 6 },
             }}
         >
             <Box sx={{ maxWidth: 760 }}>
-                <Typography variant="h4" gutterBottom>
+                <Typography variant="h1" sx={{ fontSize: "clamp(2.25rem, 6vw, 3.75rem)" }}>
                     TeX PNG Exporter
                 </Typography>
-                <Typography variant="subtitle1" color="text.secondary" sx={{ maxWidth: 720 }}>
+                <Typography
+                    color="text.secondary"
+                    sx={{ mt: 3, maxWidth: 600, fontSize: "1.0625rem", lineHeight: 1.65 }}
+                >
                     Render a TeX math command in the browser, preview it live, and export it as a
                     transparent PNG for slides, docs, or social posts.
                 </Typography>
@@ -306,16 +307,16 @@ export const Magic8BallView = () => {
             <Box
                 sx={{
                     display: "grid",
-                    gap: 3,
-                    gridTemplateColumns: { xs: "1fr", xl: "minmax(320px, 460px) minmax(0, 1fr)" },
+                    gap: 2,
+                    gridTemplateColumns: { xs: "1fr", lg: "minmax(320px, 440px) minmax(0, 1fr)" },
                     alignItems: "start",
                 }}
             >
-                <Card className="card">
+                <Card>
                     <CardContent sx={{ p: { xs: 2.5, md: 3 } }}>
                         <Stack spacing={2.5}>
                             <Box>
-                                <Typography variant="h6" gutterBottom>
+                                <Typography variant="h6" gutterBottom sx={{ color: "#000000" }}>
                                     Input
                                 </Typography>
                                 <Typography variant="body2" color="text.secondary">
@@ -377,7 +378,9 @@ export const Magic8BallView = () => {
                                     }
                                     sx={{
                                         alignSelf: { xs: "flex-start", sm: "center" },
-                                        backgroundColor: "rgba(88, 200, 191, 0.12)",
+                                        backgroundColor: "#F5F5F7",
+                                        color: "#1D1D1F",
+                                        "& .MuiChip-icon": { color: "#1D1D1F" },
                                     }}
                                 />
                             </Stack>
@@ -397,7 +400,12 @@ export const Magic8BallView = () => {
                                 ))}
                             </Stack>
 
-                            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+                            <Stack
+                                direction="row"
+                                spacing={1.5}
+                                useFlexGap
+                                sx={{ flexWrap: "wrap", "& .MuiButton-root": { whiteSpace: "nowrap" } }}
+                            >
                                 <Button
                                     variant="contained"
                                     startIcon={<DownloadIcon />}
@@ -420,17 +428,28 @@ export const Magic8BallView = () => {
                             </Stack>
 
                             {(renderError || exportError) && (
-                                <Alert severity="error">{renderError || exportError}</Alert>
+                                <Alert
+                                    severity="error"
+                                    sx={{
+                                        backgroundColor: "#F5F5F7",
+                                        color: "#1D1D1F",
+                                        border: "1px solid rgba(0, 0, 0, 0.10)",
+                                        borderRadius: "12px",
+                                        "& .MuiAlert-icon": { color: "#000000" },
+                                    }}
+                                >
+                                    {renderError || exportError}
+                                </Alert>
                             )}
                         </Stack>
                     </CardContent>
                 </Card>
 
-                <Card className="card">
+                <Card>
                     <CardContent sx={{ p: { xs: 2.5, md: 3 } }}>
                         <Stack spacing={2}>
                             <Box>
-                                <Typography variant="h6" gutterBottom>
+                                <Typography variant="h6" gutterBottom sx={{ color: "#000000" }}>
                                     Live preview
                                 </Typography>
                                 <Typography variant="body2" color="text.secondary">
@@ -442,12 +461,10 @@ export const Magic8BallView = () => {
                             <Box
                                 sx={{
                                     minHeight: { xs: 220, md: 320 },
-                                    borderRadius: 4,
+                                    borderRadius: "16px",
                                     p: { xs: 2, md: 3 },
-                                    border: "1px solid rgba(11, 17, 24, 0.08)",
-                                    background:
-                                        "linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(244,247,250,0.96) 100%)",
-                                    boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+                                    border: "1px solid rgba(0, 0, 0, 0.10)",
+                                    backgroundColor: "#FFFFFF",
                                     overflow: "auto",
                                 }}
                             >
@@ -459,7 +476,7 @@ export const Magic8BallView = () => {
                                             alignItems: "center",
                                             justifyContent: "center",
                                             textAlign: "center",
-                                            color: "#475569",
+                                            color: "#6E6E73",
                                         }}
                                     >
                                         <CircularProgress size={28} />
@@ -492,7 +509,7 @@ export const Magic8BallView = () => {
                                             alignItems: "center",
                                             justifyContent: "center",
                                             textAlign: "center",
-                                            color: "#475569",
+                                            color: "#6E6E73",
                                         }}
                                     >
                                         <FunctionsIcon sx={{ fontSize: 36, opacity: 0.7 }} />

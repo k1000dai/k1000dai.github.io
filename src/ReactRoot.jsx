@@ -13,43 +13,96 @@ const Magic8BallView = lazy(async () => {
     return { default: module.Magic8BallView };
 });
 
+const fontFamily = '"Inter", "Noto Sans JP", system-ui, -apple-system, sans-serif';
+const hairline = "rgba(0, 0, 0, 0.10)";
+const hairlineStrong = "rgba(0, 0, 0, 0.24)";
+const display = { fontFamily, fontWeight: 600, letterSpacing: "-0.028em", color: "#000000" };
+
 const theme = createTheme({
     palette: {
-        mode: "dark",
-        primary: { main: "#58C8BF" },
-        secondary: { main: "#F4BC7D" },
-        background: { default: "#0B1118", paper: "#141B23" },
-        text: { primary: "#E7EDF3", secondary: "#98A6B7" },
+        mode: "light",
+        primary: { main: "#000000", contrastText: "#FFFFFF" },
+        secondary: { main: "#6E6E73", contrastText: "#FFFFFF" },
+        background: { default: "#FFFFFF", paper: "#FFFFFF" },
+        text: { primary: "#1D1D1F", secondary: "#6E6E73" },
+        divider: hairline,
     },
     typography: {
-        fontFamily: '"Manrope", "Noto Sans JP", sans-serif',
-        h1: { fontFamily: '"Fraunces", "Noto Serif JP", serif', fontWeight: 600 },
-        h2: { fontFamily: '"Fraunces", "Noto Serif JP", serif', fontWeight: 600 },
-        h3: { fontFamily: '"Fraunces", "Noto Serif JP", serif', fontWeight: 600 },
-        h4: {
-            fontFamily: '"Fraunces", "Noto Serif JP", serif',
-            fontWeight: 600,
-            letterSpacing: "0.02em",
-        },
+        fontFamily,
+        h1: { ...display, letterSpacing: "-0.03em", lineHeight: 1.05 },
+        h2: { ...display, lineHeight: 1.1 },
+        h3: { ...display, lineHeight: 1.15 },
+        h4: { ...display, letterSpacing: "-0.025em", lineHeight: 1.2 },
+        h5: { fontWeight: 600, letterSpacing: "-0.02em" },
+        h6: { fontWeight: 600, letterSpacing: "-0.015em" },
+        button: { fontWeight: 500, letterSpacing: "-0.005em" },
     },
-    shape: { borderRadius: 14 },
+    shape: { borderRadius: 12 },
     components: {
         MuiPaper: {
-            styleOverrides: {
-                root: {
-                    backgroundImage: "none",
-                    border: "1px solid rgba(151, 164, 179, 0.18)",
-                },
-            },
+            defaultProps: { elevation: 0 },
+            styleOverrides: { root: { backgroundImage: "none" } },
         },
         MuiCard: {
             styleOverrides: {
                 root: {
-                    borderColor: "rgba(151, 164, 179, 0.2)",
+                    border: `1px solid ${hairline}`,
+                    borderRadius: 20,
+                    boxShadow: "none",
                 },
             },
         },
-        MuiButton: { styleOverrides: { root: { textTransform: "none" } } },
+        MuiButton: {
+            defaultProps: { disableElevation: true },
+            styleOverrides: {
+                root: {
+                    textTransform: "none",
+                    borderRadius: 999,
+                    paddingInline: 22,
+                    paddingBlock: 9,
+                    fontSize: "0.9375rem",
+                    transition: "background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease",
+                },
+                contained: {
+                    backgroundColor: "#000000",
+                    color: "#FFFFFF",
+                    "&:hover": { backgroundColor: "#1D1D1F" },
+                },
+                outlined: {
+                    borderColor: hairlineStrong,
+                    color: "#1D1D1F",
+                    "&:hover": { borderColor: "#000000", backgroundColor: "transparent" },
+                },
+            },
+        },
+        MuiChip: {
+            styleOverrides: {
+                root: { borderRadius: 999, fontWeight: 500 },
+                outlined: { borderColor: "rgba(0, 0, 0, 0.12)" },
+            },
+        },
+        MuiToggleButton: {
+            styleOverrides: {
+                root: {
+                    textTransform: "none",
+                    borderColor: hairline,
+                    color: "#6E6E73",
+                    paddingInline: 16,
+                    "&.Mui-selected": { backgroundColor: "#000000", color: "#FFFFFF" },
+                    "&.Mui-selected:hover": { backgroundColor: "#1D1D1F" },
+                },
+            },
+        },
+        MuiOutlinedInput: {
+            styleOverrides: {
+                notchedOutline: { borderColor: "rgba(0, 0, 0, 0.16)" },
+            },
+        },
+        MuiSnackbarContent: {
+            styleOverrides: {
+                root: { backgroundColor: "#1D1D1F", color: "#FFFFFF", borderRadius: 12 },
+            },
+        },
     },
 });
 
@@ -100,7 +153,7 @@ const ReactRoot = function reactroot() {
                 sx={{
                     minHeight: "100vh",
                     backgroundColor: "var(--background-color)",
-                    animation: "fadeIn 0.6s ease-out",
+                    animation: "fadeIn 0.5s ease-out",
                 }}
             >
                 <RouterProvider router={router} />

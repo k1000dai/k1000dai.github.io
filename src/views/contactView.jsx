@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import "/src/style.css";
-import { Box, Card, CardContent, Typography, Button, Stack, Paper, IconButton, Snackbar } from '@mui/material';
-import Divider from '@mui/material/Divider';
-import EmailIcon from '@mui/icons-material/Email';
+import { Box, Typography, Button, IconButton, Snackbar } from '@mui/material';
 import HomeIcon from '@mui/icons-material/Home';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { useNavigate } from "react-router-dom";
@@ -34,36 +32,47 @@ const EmailCard = ({ title, email }) => {
 
     return (
         <>
-            <Card 
-                variant="outlined" 
+            <Box
                 sx={{
-                    mb: 2,
-                    transition: 'transform 0.2s, box-shadow 0.2s',
-                    '&:hover': {
-                        transform: 'translateY(-4px)',
-                        boxShadow: 3,
-                    }
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 2,
+                    py: 2.5,
+                    borderBottom: "1px solid var(--hairline)",
                 }}
             >
-                <CardContent>
-                    <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={1}>
-                        <Stack direction="row" alignItems="center" spacing={2}>
-                            <EmailIcon color="primary" sx={{ fontSize: 30 }} />
-                            <Box>
-                                <Typography variant="subtitle2" color="text.secondary">
-                                    {title}
-                                </Typography>
-                                <Typography variant="h6">
-                                    {email.replace(' [at] ', '@')}
-                                </Typography>
-                            </Box>
-                        </Stack>
-                        <IconButton onClick={handleCopyEmail} aria-label="copy email">
-                            <ContentCopyIcon />
-                        </IconButton>
-                    </Stack>
-                </CardContent>
-            </Card>
+                <Box sx={{ minWidth: 0 }}>
+                    <Typography sx={{ fontSize: "0.8125rem", color: "text.secondary" }}>
+                        {title}
+                    </Typography>
+                    <Typography
+                        sx={{
+                            mt: 0.25,
+                            fontSize: { xs: "1.0625rem", md: "1.25rem" },
+                            fontWeight: 500,
+                            letterSpacing: "-0.015em",
+                            color: "#000000",
+                            overflowWrap: "anywhere",
+                        }}
+                    >
+                        {email.replace(' [at] ', '@')}
+                    </Typography>
+                </Box>
+                <IconButton
+                    onClick={handleCopyEmail}
+                    aria-label="copy email"
+                    sx={{
+                        flexShrink: 0,
+                        color: "#1D1D1F",
+                        border: "1px solid var(--hairline)",
+                        transition: "border-color 0.2s ease",
+                        "&:hover": { borderColor: "var(--hairline-strong)", backgroundColor: "transparent" },
+                    }}
+                >
+                    <ContentCopyIcon sx={{ fontSize: 18 }} />
+                </IconButton>
+            </Box>
             <Snackbar
                 open={openSnackbar}
                 autoHideDuration={3000}
@@ -79,56 +88,34 @@ const ContactView = function contactview() {
   const navigate = useNavigate();
 
   return (
-    <Box className="contact" sx={{ maxWidth: 880, margin: "0 auto" }}>
-      <Paper elevation={2} sx={{ p: { xs: 3, md: 4 } }}>
-        <Typography variant="h4" gutterBottom align="center">
-          Contact Information
-        </Typography>
-        <Divider sx={{ mb: 4 }} />
-        
-        <Typography 
-          variant="body1" 
-          paragraph 
-          align="center"
-          sx={{ mb: 4 }}
+    <Box className="contact" sx={{ maxWidth: 760 }}>
+      <Typography variant="h1" sx={{ fontSize: "clamp(2.25rem, 6vw, 3.75rem)" }}>
+        Contact Information
+      </Typography>
+      <Typography sx={{ mt: 3, maxWidth: 560, fontSize: "1.0625rem", lineHeight: 1.65, color: "text.secondary" }}>
+        For any inquiries, please feel free to reach out through either of the following email addresses:
+      </Typography>
+
+      <Box sx={{ mt: { xs: 5, md: 7 }, borderTop: "1px solid var(--hairline)" }}>
+        <EmailCard
+          title="Personal Email"
+          email="kouhei.sendai [at] gmail.com"
+        />
+        <EmailCard
+          title="University Email"
+          email="sendai-kohei [at] g.ecc.u-tokyo.ac.jp"
+        />
+      </Box>
+
+      <Box sx={{ mt: { xs: 5, md: 7 } }}>
+        <Button
+          variant="contained"
+          startIcon={<HomeIcon />}
+          onClick={() => navigate("/")}
         >
-          For any inquiries, please feel free to reach out through either of the following email addresses:
-        </Typography>
-
-        <Box sx={{ mb: 4 }}>
-          <EmailCard 
-            title="Personal Email"
-            email="kouhei.sendai [at] gmail.com"
-          />
-          <EmailCard 
-            title="University Email"
-            email="sendai-kohei [at] g.ecc.u-tokyo.ac.jp"
-          />
-        </Box>
-
-        <Box sx={{ textAlign: "center" }}>
-          <Button
-            variant="contained"
-            color="primary"
-            size="large"
-            startIcon={<HomeIcon />}
-            onClick={() => navigate("/")}
-            sx={{
-              px: 4,
-              py: 1.5,
-              borderRadius: 2,
-              textTransform: 'none',
-              fontSize: '1.1rem',
-              transition: 'transform 0.2s',
-              '&:hover': {
-                transform: 'scale(1.05)'
-              }
-            }}
-          >
-            Back to Home
-          </Button>
-        </Box>
-      </Paper>
+          Back to Home
+        </Button>
+      </Box>
     </Box>
   );
 }
